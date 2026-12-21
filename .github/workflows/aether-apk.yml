@@ -33,6 +33,11 @@ jobs:
           tail -n 120 /tmp/gradle.log
           exit $rc
       - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gradle-log
+          path: /tmp/gradle.log
+      - uses: actions/upload-artifact@v4
         with:
           name: aether-tiny-apk
           path: app/build/outputs/apk/debug/*.apk
