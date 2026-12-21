@@ -27,8 +27,13 @@ jobs:
       - name: Build debug APK
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          set +e
+          ./gradlew assembleDebug --no-daemon --console=plain > /tmp/gradle.log 2>&1
+          rc=$?
+          tail -n 120 /tmp/gradle.log
+          exit $rc
       - uses: actions/upload-artifact@v4
         with:
           name: aether-tiny-apk
           path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: warn
