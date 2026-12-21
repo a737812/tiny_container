@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
   push:
     branches: [ main ]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -45,3 +47,13 @@ jobs:
           name: aether-tiny-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: warn
+      - name: Publish APK to Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          APK=$(ls app/build/outputs/apk/debug/*.apk | head -1)
+          cp "$APK" "aether-tiny-${TAG#v}.apk"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Aether Linux Tiny $TAG" --notes "Aether Linux edition of Tiny Container (GPL-3.0). Bundled Aether arm64 proot rootfs; Aurora Desktop over VNC."
+          gh release upload "$TAG" "aether-tiny-${TAG#v}.apk" --clobber
