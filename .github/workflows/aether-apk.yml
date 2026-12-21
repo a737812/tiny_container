@@ -16,7 +16,10 @@ jobs:
           echo "sdkmanager: $SDKM"
           test -n "$SDKM"
           yes | "$SDKM" --licenses >/dev/null 2>&1 || true
-          "$SDKM" "platforms;android-36" "build-tools;36.0.0" "ndk;27.0.12077973" "cmake;3.22.1" >/dev/null
+          for pkg in "platforms;android-37" "build-tools;37.0.0" "build-tools;36.0.0" "ndk;27.0.12077973" "cmake;3.22.1"; do
+            "$SDKM" --channel=3 "$pkg" >/dev/null 2>&1 || "$SDKM" "$pkg" >/dev/null 2>&1 || echo "warn: $pkg not installed"
+          done
+          ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools"
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.0.12077973" >> $GITHUB_ENV
       - name: Bundle Aether proot rootfs
         run: |

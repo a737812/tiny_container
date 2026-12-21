@@ -22,7 +22,7 @@ plugins {
 android {
     namespace = "com.fct.tc4"
     compileSdk {
-        version = release(36)
+        version = release(37)
     }
 
     ndkVersion = "27.0.12077973"
@@ -30,7 +30,7 @@ android {
     defaultConfig {
         applicationId = "cdn.aether.tiny"
         minSdk = 28
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 5
         versionName = "1.0.0-aether"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
