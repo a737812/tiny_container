@@ -26,11 +26,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.fct.tc4"
+        applicationId = "cdn.aether.tiny"
         minSdk = 28
         targetSdk = 37
-        versionCode = 4
-        versionName = "4.2.3"
+        versionCode = 5
+        versionName = "1.0.0-aether"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk {
             abiFilters.add("arm64-v8a")
